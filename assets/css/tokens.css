@@ -1,0 +1,195 @@
+/*
+ * BetOut — tokens du design system, version web.
+ * Valeurs recopiées de src/design-system/tokens/*.ts et theme/light.ts (source de vérité : docs/DESIGN.md).
+ * Toute modification d'un token de l'app doit être reportée ici.
+ */
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/BigShouldersDisplay_800ExtraBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-weight: 900;
+  font-display: swap;
+  src: url('../fonts/BigShouldersDisplay_900Black.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/HostGrotesk_500Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/HostGrotesk_600SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/HostGrotesk_700Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/HostGrotesk_800ExtraBold.ttf') format('truetype');
+}
+
+:root {
+  /* Palette brute (tokens/colors.ts) — ne pas utiliser directement, passer par les couleurs sémantiques. */
+  --coral-500: #ed695a;
+  --coral-300: #f2958a;
+  --coral-200: #f9cec9;
+  --coral-700: #b8392b;
+  --coral-50: #fdf0ee;
+  --indigo-600: #2b20b5;
+  --indigo-800: #1b1480;
+  --indigo-400: #5552d6;
+  --indigo-500: #4d44c1;
+  --indigo-100: #c9c7f6;
+  --indigo-50: #ecebfb;
+  --sky-200: #a9d6ff;
+  --apricot-300: #ffb78a;
+  --ink-900: #17171c;
+  --ink-700: #3e3e48;
+  --ink-500: #6b6b76;
+  --ink-400: #8a8893;
+  --ink-300: #d5d0ca;
+  --sand-200: #eceae7;
+  --sand-100: #f7f5f2;
+  --white: #ffffff;
+
+  /* Couleurs sémantiques — thème clair (theme/light.ts) */
+  --background: var(--white);
+  --background-muted: var(--sand-100);
+  --surface: var(--white);
+  --surface-pressed: #f7f6f4;
+  --surface-on-color: rgba(255, 255, 255, 0.16);
+  --overlay: rgba(23, 23, 28, 0.45);
+
+  --text: var(--ink-900);
+  --text-secondary: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-placeholder: var(--ink-400);
+  --text-disabled: var(--ink-300);
+  --text-on-color: var(--white);
+  --text-on-color-muted: rgba(255, 255, 255, 0.88);
+
+  --primary: var(--indigo-600);
+  --primary-pressed: var(--indigo-800);
+  --primary-soft: var(--indigo-50);
+  --primary-muted: var(--indigo-400);
+  --primary-text: var(--indigo-600);
+  --on-primary-muted: var(--indigo-100);
+  --primary-deep: var(--indigo-800);
+  --star-on-primary: var(--sky-200);
+  --surface-on-primary: var(--indigo-500);
+
+  --accent: var(--coral-500);
+  --accent-strong: var(--coral-700);
+  --accent-soft: var(--coral-50);
+  --accent-muted: var(--coral-300);
+  --accent-subtle: var(--coral-200);
+  --accent-on-dark: var(--apricot-300);
+
+  --inverse: var(--ink-900);
+  --on-inverse: var(--white);
+
+  --border: var(--sand-200);
+  --border-focus: var(--indigo-600);
+  --track: rgba(23, 23, 28, 0.1);
+  --success: var(--indigo-600);
+  --danger: var(--coral-700);
+
+  /* Polices (tokens/typography.ts : une graisse = une police) */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-text: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Espacements (tokens/spacing.ts, grille de 4) */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 16px;
+  --space-2xl: 20px;
+  --space-3xl: 24px;
+  --space-4xl: 32px;
+  --space-5xl: 48px;
+  /* Web uniquement : multiples de la grille pour les sections. */
+  --space-section: clamp(64px, 9vw, 120px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --content-max: 1160px;
+
+  /* Rayons (tokens/radius.ts) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-sheet: 32px;
+  --radius-panel: 44px;
+  --radius-hero: 72px;
+  --radius-full: 999px;
+
+  /* Bulles : trois coins au rayon r, coin bas-gauche au rayon tail */
+  --bubble-sm: 16px 16px 16px 6px;
+  --bubble-md: 18px 18px 18px 6px;
+  --bubble-lg: 22px 22px 22px 8px;
+  --bubble-xl: 28px 28px 28px 8px;
+
+  /* Ombres (tokens/shadows.ts) */
+  --shadow-card: 0 2px 4px rgba(23, 23, 28, 0.04), 0 14px 30px -18px rgba(23, 23, 28, 0.28);
+  --shadow-primary: 0 18px 30px -18px rgba(43, 32, 181, 0.75);
+  --shadow-primary-sm: 0 12px 20px -14px rgba(43, 32, 181, 0.9);
+  --shadow-inverse: 0 12px 20px -14px rgba(23, 23, 28, 0.8);
+  --shadow-accent: 0 14px 22px -10px rgba(237, 105, 90, 0.85);
+  --shadow-accent-strong: 0 18px 30px -18px rgba(184, 57, 43, 0.8);
+  --shadow-header: 0 12px 24px -14px rgba(194, 65, 12, 0.75);
+  --shadow-tab-bar: 0 -10px 30px -12px rgba(23, 23, 28, 0.18);
+  --shadow-halo: 0 0 16px 2px rgba(43, 32, 181, 0.35);
+  --text-shadow-on-accent: 0 1px 2px rgba(184, 57, 43, 0.55);
+
+  /* Web uniquement : blancs translucides sur fond coloré et ombres propres au site. */
+  --on-color-border: rgba(255, 255, 255, 0.55);
+  --on-color-glow: rgba(255, 255, 255, 0.18);
+  --on-color-tick: rgba(255, 255, 255, 0.28);
+  --on-color-faint: rgba(255, 255, 255, 0.14);
+  --on-inverse-muted: rgba(255, 255, 255, 0.7);
+  --on-inverse-subtle: rgba(255, 255, 255, 0.6);
+  --on-inverse-hairline: rgba(255, 255, 255, 0.12);
+  --shadow-header-light: 0 12px 24px -20px rgba(23, 23, 28, 0.35);
+  --shadow-menu: 0 30px 60px -30px rgba(23, 23, 28, 0.45);
+  --shadow-phone: 0 40px 80px -40px rgba(23, 23, 28, 0.6);
+
+  --border-hairline: 1.5px;
+  --border-focus-width: 2px;
+
+  /* Mouvement (tokens/motion.ts) */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
+  /* Ressort « crack » (damping 10, stiffness 220) approché en courbe CSS : dépassement ~30 %. */
+  --ease-crack: cubic-bezier(0.34, 1.9, 0.5, 1);
+  /* Ressort « pop » (damping 15, stiffness 220) : dépassement ~15 %. */
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.6, 1);
+  --dur-press: 150ms;
+  --dur-fast: 250ms;
+  --dur-base: 350ms;
+  --dur-slow: 450ms;
+  --dur-reveal: 800ms;
+  --dur-gauge: 1200ms;
+  --dur-hold: 2000ms;
+  --dur-pulse: 1800ms;
+  --dur-twinkle: 4000ms;
+  --dur-inhale: 4000ms;
+  --dur-exhale: 6000ms;
+  --scale-press-sm: 0.98;
+  --scale-press: 0.97;
+  --scale-press-lg: 0.93;
+}

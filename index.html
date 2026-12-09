@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>BetOut — Arrête les paris sportifs, un jour à la fois</title>
+    <meta
+      name="description"
+      content="BetOut t’aide à arrêter les paris sportifs : compteur de jours sans pari, SOS quand l’envie monte, parcours de 90 jours et l’argent que tu gardes. 7 jours offerts."
+    />
+    <meta name="theme-color" content="#ED695A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BetOut — Libère-toi des paris sportifs" />
+    <meta
+      property="og:description"
+      content="Compteur, SOS, parcours de 90 jours : l’app qui t’aide à arrêter de parier, sans jugement."
+    />
+    <meta property="og:image" content="assets/img/icon.png" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/icon.png" />
+    <link rel="preload" href="assets/fonts/BigShouldersDisplay_900Black.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/HostGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <!-- Icônes du design system (src/design-system/icons/icons.tsx), reprises en symboles SVG. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 22 22">
+          <rect x="4" y="9.8" width="12" height="2.4" rx="1.2" fill="currentColor" />
+          <path d="M12 6l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 14 14">
+          <path d="M3 7.4l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6L12 3zM9 12l2.2 2.2L15.3 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 20 20">
+          <path d="M10 1.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 11v5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="7.8" r="1.2" fill="currentColor" />
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          <circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+        </symbol>
+        <symbol id="i-restart" viewBox="0 0 24 24">
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="M11.3 3.8a1 1 0 0 1 1.4 0l7.1 6.8c.4.4.7.9.7 1.5V19a2 2 0 0 1-2 2h-3.5v-5.5h-6V21H5.5a2 2 0 0 1-2-2v-6.9c0-.6.3-1.1.7-1.5l7.1-6.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-home-f" viewBox="0 0 24 24">
+          <path d="M11.3 3.3a1 1 0 0 1 1.4 0l7.6 7.2c.4.4.7.9.7 1.5V19a2 2 0 0 1-2 2h-3.5a1 1 0 0 1-1-1v-4.5h-5V20a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-7c0-.6.3-1.1.7-1.5l7.6-7.2z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-journey" viewBox="0 0 24 24">
+          <circle cx="6" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <circle cx="18" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <path d="M8 17.5c4 0 3-5 7-6 2.5-.6 3-2 3-3.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-journey-f" viewBox="0 0 24 24">
+          <circle cx="6" cy="18" r="2.6" fill="currentColor" />
+          <circle cx="18" cy="6" r="2.6" fill="currentColor" />
+          <path d="M8 17.5c4 0 3-5 7-6 2.5-.6 3-2 3-3.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-community" viewBox="0 0 24 24">
+          <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-community-f" viewBox="0 0 24 24">
+          <path d="M9 6.2V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3.6a3 3 0 0 1-2.3 2.9v2.3L16 12.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2.8 10.4a3 3 0 0 1 3-3h7.4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H9.4l-3.6 3v-3.1a3 3 0 0 1-3-2.9z" fill="currentColor" />
+          <circle cx="7" cy="12.4" r="1.1" fill="var(--surface)" />
+          <circle cx="9.5" cy="12.4" r="1.1" fill="var(--surface)" />
+          <circle cx="12" cy="12.4" r="1.1" fill="var(--surface)" />
+        </symbol>
+        <symbol id="i-progress" viewBox="0 0 24 24">
+          <path d="M4 20h16M7 16v-4M12 16V7M17 16v-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-progress-f" viewBox="0 0 24 24">
+          <rect x="5" y="11" width="4" height="9" rx="2" fill="currentColor" />
+          <rect x="10" y="5" width="4" height="15" rx="2" fill="currentColor" />
+          <rect x="15" y="9" width="4" height="11" rx="2" fill="currentColor" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24">
+          <path d="M7 18.5h10.2a3.8 3.8 0 0 0 .6-7.6A5.6 5.6 0 0 0 7.2 9.4 4.6 4.6 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+          <rect x="10" y="13" width="4" height="3.2" rx=".8" fill="currentColor" />
+          <path d="M10.9 13v-.8a1.1 1.1 0 0 1 2.2 0v.8" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24">
+          <circle cx="8" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12.6 12H21M18 12v3.4M15 12v2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-print" viewBox="0 0 24 24">
+          <rect x="6.5" y="3" width="11" height="5.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <rect x="3" y="8.5" width="18" height="8.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9" />
+          <rect x="7" y="13.5" width="10" height="7" rx="1.3" fill="var(--surface)" stroke="currentColor" stroke-width="1.9" />
+          <circle cx="17.5" cy="11.5" r="1.1" fill="currentColor" />
+        </symbol>
+        <symbol id="i-apple" viewBox="0 0 24 24">
+          <path d="M17.05 12.54c-.03-2.7 2.2-4 2.3-4.07-1.26-1.83-3.21-2.08-3.9-2.11-1.66-.17-3.24.98-4.08.98-.85 0-2.14-.96-3.52-.93-1.81.03-3.48 1.05-4.41 2.67-1.88 3.26-.48 8.08 1.35 10.73.9 1.29 1.96 2.75 3.36 2.7 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.09.87 3.51.84 1.45-.03 2.37-1.32 3.26-2.62 1.03-1.5 1.45-2.95 1.47-3.03-.03-.01-2.82-1.08-2.85-4.29z" fill="currentColor" />
+          <path d="M14.36 4.6c.74-.9 1.25-2.15 1.11-3.4-1.07.04-2.37.71-3.14 1.61-.69.8-1.29 2.08-1.13 3.3 1.2.1 2.42-.6 3.16-1.51z" fill="currentColor" />
+        </symbol>
+        <!-- Pictogramme « lecture » générique (le badge officiel Google Play n'est pas reproduit). -->
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M6.2 3.6c-.7-.4-1.7.1-1.7 1v14.8c0 .9 1 1.4 1.7 1l12.4-7.4c.7-.4.7-1.5 0-2L6.2 3.6z" fill="currentColor" />
+          <path d="M4.8 4.2l9.4 9.6M4.8 19.8l9.4-9.6" stroke="var(--inverse)" stroke-width="1.6" opacity=".55" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 3 3.2 4.6 4.8 7 1.4 2 2 3.7 2 5.3A6.8 6.8 0 0 1 12 21.5a6.8 6.8 0 0 1-6.8-6.7c0-2.6 1.3-4.6 2.9-6 .2 1.6.9 2.8 2 3.4-.3-3.2.5-6.4 1.9-9.7z" fill="var(--accent)" />
+          <path d="M12 12.6c1.6 1.4 3 2.8 3 4.6a3 3 0 0 1-6 0c0-1.3.7-2.3 1.5-3 .2.7.6 1.2 1.1 1.4-.1-1 .1-2 .4-3z" fill="var(--accent-subtle)" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path d="M12 16.2c-4.4-2.8-7-5.4-7-8.4C5 5.8 6.6 4.4 8.4 4.4c1.6 0 2.8.9 3.6 2.1.8-1.2 2-2.1 3.6-2.1 1.8 0 3.4 1.4 3.4 3.4 0 3-2.6 5.6-7 8.4z" fill="var(--primary-muted)" />
+          <path d="M3.3 14.2c2.3 3.5 5.3 5.5 8.7 5.5s6.4-2 8.7-5.5" stroke="var(--on-primary-muted)" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <circle cx="9" cy="8" r="1.3" fill="var(--on-primary-muted)" />
+        </symbol>
+        <symbol id="i-headset" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" fill="var(--surface)" />
+          <path d="M10 22v-3a10 10 0 0 1 20 0v3" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" fill="none" />
+          <rect x="7.5" y="19" width="6" height="10" rx="3" fill="var(--primary)" />
+          <rect x="26.5" y="19" width="6" height="10" rx="3" fill="var(--primary)" />
+          <path d="M29.5 28c0 3-3 5-7 5" stroke="var(--primary-muted)" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <rect x="18.5" y="31" width="6" height="4" rx="2" fill="var(--accent)" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M4 7.5l8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header site-header--on-accent">
+      <div class="container site-header__inner">
+        <a class="brand" href="./" aria-label="BetOut, accueil">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="brand-clip"><circle cx="20" cy="20" r="20" /></clipPath>
+            </defs>
+            <g clip-path="url(#brand-clip)">
+              <circle cx="20" cy="20" r="20" fill="var(--primary)" />
+              <circle cx="20" cy="20" r="12.5" fill="var(--white)" opacity=".1" />
+              <rect x="-6" y="13.8" width="13" height="7.4" rx="3.7" fill="none" stroke="var(--white)" stroke-width="2.4" transform="rotate(-4 0 17)" />
+              <rect x="33" y="13.8" width="13" height="7.4" rx="3.7" fill="none" stroke="var(--white)" stroke-width="2.4" transform="rotate(4 40 17)" />
+              <path d="M3 18.2l9 -.4M28 17.8l9 .4" stroke="var(--on-primary-muted)" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M18.4 14.2h-4.6a3.7 3.7 0 0 0 0 7.4h4.6" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M21.6 14.2h4.6a3.7 3.7 0 0 1 0 7.4h-4.6" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+          </svg>
+          <span class="brand__name">BetOut</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+          <svg width="24" height="24" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+          <a href="#programme">Programme</a>
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#simulateur">Simulateur</a>
+          <a href="#confidentialite">Confidentialité</a>
+          <a href="#faq">Questions</a>
+          <a class="btn btn--inverse btn--sm" href="https://play.google.com/store/apps/details?id=fr.parisportif.app" rel="noopener">Télécharger</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- Héros corail -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="badge badge--on-color">
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-sparkle" /></svg>
+              Paris sportifs
+            </span>
+            <h1 class="display-xl hero__title" id="hero-title">Libère-toi des <em>paris sportifs.</em></h1>
+            <p class="body-lg hero__lead on-accent-shadow">
+              Un compteur qui te motive, un SOS quand l’envie monte, un parcours de 90 jours et l’argent
+              que tu gardes, enfin visible. BetOut t’accompagne, un jour à la fois.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--inverse store-btn" href="https://play.google.com/store/apps/details?id=fr.parisportif.app" rel="noopener">
+                <svg width="26" height="26" aria-hidden="true"><use href="#i-play" /></svg>
+                <span><small>Disponible sur</small>Google Play</span>
+              </a>
+              <a class="btn btn--outline-on-color store-btn" aria-disabled="true" role="link" title="Bientôt disponible">
+                <svg width="26" height="26" aria-hidden="true"><use href="#i-apple" /></svg>
+                <span><small>Bientôt sur</small>l’App Store</span>
+              </a>
+            </div>
+            <p class="hero__note body-small on-accent-shadow">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-shield" /></svg>
+              7 jours offerts, sans carte bancaire · Réservé aux 18 ans et plus
+            </p>
+          </div>
+
+          <div class="hero__visual">
+            <span class="hero__blob" aria-hidden="true"></span>
+            <svg class="hero__spark hero__spark--a" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <svg class="hero__spark hero__spark--b" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sparkle" /></svg>
+            <svg class="hero__spark hero__spark--c" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sparkle" /></svg>
+
+            <!-- Téléphone : écrans de l'app reconstitués, onglets cliquables -->
+            <div class="phone" data-phone data-screen="home" role="group" aria-label="Aperçu de l’application BetOut">
+              <div class="phone__screen">
+                <span class="phone__notch" aria-hidden="true"></span>
+                <div class="phone__status" aria-hidden="true"><span>21:04</span><span>100 %</span></div>
+                <div class="phone__views">
+                  <!-- Accueil -->
+                  <div class="view is-active" id="view-home" role="tabpanel" aria-labelledby="tab-home" data-home>
+                    <div class="home-hero">
+                      <div class="home-hero__top">
+                        <span class="label">BetOut</span>
+                        <svg width="22" height="22" aria-hidden="true"><use href="#i-settings" /></svg>
+                      </div>
+                      <p class="home-hero__hello">Salut Sam !</p>
+                      <p class="home-hero__sub">Tu ne paries plus depuis…</p>
+                      <div class="ring">
+                        <svg viewBox="0 0 200 200" data-ring aria-hidden="true"></svg>
+                        <div class="ring__center">
+                          <span class="number-xl" data-count="47">0</span>
+                          <small>jours sans pari<br />au total</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="home-cards">
+                      <div class="mini-card mini-card--primary">
+                        <p>Série en cours</p>
+                        <span class="number-xs">17<small>j</small>04<small>h</small>32<small>min</small></span>
+                      </div>
+                      <div class="mini-card mini-card--inverse">
+                        <p>Argent gardé</p>
+                        <span class="number-xs"><span data-money="1010">0</span><small>€</small></span>
+                      </div>
+                    </div>
+                    <div class="relapse-btn">
+                      <svg width="18" height="18" aria-hidden="true"><use href="#i-restart" /></svg>
+                      J’ai rechuté
+                    </div>
+                    <p class="relapse-note">C’est pas grave, on repart ensemble. Ton total est conservé.</p>
+                  </div>
+
+                  <!-- Parcours -->
+                  <div class="view" id="view-journey" role="tabpanel" aria-labelledby="tab-journey" hidden>
+                    <div class="screen-pad">
+                      <p class="screen-title">Parcours</p>
+                      <p class="screen-sub">90 étapes, une par jour, à ton rythme</p>
+                      <div class="phase-banner">
+                        <div>
+                          <p>Étapes 1 à 7</p>
+                          <strong>Comprendre</strong>
+                        </div>
+                        <span class="number-xs">3 / 7</span>
+                      </div>
+                      <div class="path">
+                        <svg class="path__line" viewBox="0 0 280 330" aria-hidden="true">
+                          <path d="M50 30C150 40 210 70 200 110S70 150 90 200s120 40 110 100" fill="none" stroke="var(--border)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12" />
+                        </svg>
+                        <span class="step step--done" style="left: 30px; top: 10px">1</span>
+                        <span class="step step--done" style="left: 180px; top: 70px">2</span>
+                        <span class="step step--today" style="left: 64px; top: 140px">3<span class="step__tag">Aujourd’hui</span></span>
+                        <span class="step" style="left: 150px; top: 220px">4</span>
+                        <span class="step" style="left: 60px; top: 284px">5</span>
+                        <svg class="path__mountain" viewBox="0 0 150 150" aria-hidden="true">
+                          <circle cx="116" cy="34" r="16" fill="var(--accent-subtle)" />
+                          <path d="M8 146L52 64l24 34 14-20 52 68z" fill="var(--primary-muted)" />
+                          <path d="M24 146L78 40l66 106z" fill="var(--primary)" />
+                          <path d="M78 40L66 63.5l7-4 5 6 6-6.5 8 4.5z" fill="var(--on-primary-muted)" />
+                          <path d="M78 41V18" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" />
+                          <path d="M79 18h18l-4.4 5.2L97 28.4H79z" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SOS -->
+                  <div class="view view--sos" id="view-sos" role="tabpanel" aria-labelledby="tab-sos" hidden>
+                    <div class="screen-pad">
+                      <p class="screen-title">On respire ensemble</p>
+                      <p class="screen-sub">L’envie passe. Suis le cercle.</p>
+                      <div class="breath" aria-hidden="true">
+                        <span class="breath__halo"></span>
+                        <span class="breath__core"></span>
+                        <span class="breath__label"><span class="in">Inspire</span><span class="out">Expire</span></span>
+                      </div>
+                      <div class="sos-actions">
+                        <div class="sos-row">
+                          <svg width="34" height="34" aria-hidden="true"><use href="#i-headset" /></svg>
+                          <span>Appeler Joueurs Info Service<small>Anonyme, non surtaxé</small></span>
+                        </div>
+                        <div class="sos-row">
+                          <svg width="30" height="30" viewBox="0 0 84 84" aria-hidden="true">
+                            <path d="M30 66C14 56 8 46 8 37c0-8 6-14 13-14 5 0 8 3 9 6 1-3 4-6 9-6 7 0 13 6 13 14 0 9-6 19-22 29z" fill="var(--accent)" />
+                            <path d="M54 72C42 64 38 57 38 50c0-6 4-10 10-10 3.5 0 6 2 6.5 4.4.6-2.4 3-4.4 6.5-4.4 6 0 10 4 10 10 0 7-4 14-17 22z" fill="var(--on-primary-muted)" />
+                          </svg>
+                          <span>Relire mes raisons<small>Pour ma famille, pour moi</small></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Communauté -->
+                  <div class="view" id="view-community" role="tabpanel" aria-labelledby="tab-community" hidden>
+                    <div class="screen-pad">
+                      <p class="screen-title">Communauté</p>
+                      <p class="screen-sub">Entre nous, sans nom et sans jugement</p>
+                      <article class="post">
+                        <div class="post__head">
+                          <span class="post__avatar"></span>
+                          <div><div class="post__name">Joueur-7710</div><div class="post__time">il y a 22 min</div></div>
+                        </div>
+                        <div class="post__milestone"><span class="number-sm">90</span><span class="label">jours</span></div>
+                        <p>Je pensais pas y arriver. Le SOS m’a sauvé deux fois ce mois-ci.</p>
+                        <div class="post__actions">
+                          <span><svg aria-hidden="true"><use href="#i-flame" /></svg>Courage 94</span>
+                          <span><svg aria-hidden="true"><use href="#i-heart" /></svg>Soutien 21</span>
+                        </div>
+                      </article>
+                      <article class="post">
+                        <div class="post__head">
+                          <span class="post__avatar post__avatar--indigo"></span>
+                          <div><div class="post__name">Joueuse-0418</div><div class="post__time">il y a 1 h</div></div>
+                        </div>
+                        <p>Grosse envie ce soir avec le match. Je tiens, je passe juste le dire.</p>
+                        <div class="post__actions">
+                          <span><svg aria-hidden="true"><use href="#i-flame" /></svg>Courage 8</span>
+                          <span><svg aria-hidden="true"><use href="#i-heart" /></svg>Soutien 23</span>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+
+                  <!-- Progrès -->
+                  <div class="view" id="view-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+                    <div class="screen-pad">
+                      <p class="screen-title">Progrès</p>
+                      <p class="screen-sub">Novembre, jour après jour</p>
+                      <div class="calendar">
+                        <div class="calendar__head"><span class="heading-sm">Novembre</span><span class="caption muted">28 / 30 jours</span></div>
+                        <div class="calendar__grid" aria-hidden="true">
+                          <span class="is-free">1</span><span class="is-free">2</span><span class="is-free">3</span><span class="is-free">4</span><span class="is-free">5</span><span class="is-free">6</span><span class="is-free">7</span>
+                          <span class="is-free">8</span><span class="is-free">9</span><span class="is-relapse">10</span><span class="is-free">11</span><span class="is-free">12</span><span class="is-free">13</span><span class="is-free">14</span>
+                          <span class="is-free">15</span><span class="is-free">16</span><span class="is-free">17</span><span class="is-free">18</span><span class="is-free">19</span><span class="is-free">20</span><span class="is-free">21</span>
+                          <span class="is-free">22</span><span class="is-relapse">23</span><span class="is-free">24</span><span class="is-free">25</span><span class="is-free">26</span><span class="is-free">27</span><span class="is-free is-today">28</span>
+                        </div>
+                      </div>
+                      <div class="stats-row">
+                        <div class="stat"><p>Envies vaincues</p><span class="number-sm">12</span></div>
+                        <div class="stat stat--accent"><p>Argent gardé</p><span class="number-sm">1 010 €</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tabbar" role="tablist" aria-label="Écrans de l’application">
+                  <button class="tab" type="button" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-screen="home">
+                    <svg class="tab__off" width="24" height="24" aria-hidden="true"><use href="#i-home" /></svg>
+                    <svg class="tab__on" width="24" height="24" aria-hidden="true"><use href="#i-home-f" /></svg>
+                    Accueil
+                  </button>
+                  <button class="tab" type="button" role="tab" id="tab-journey" aria-controls="view-journey" aria-selected="false" tabindex="-1" data-screen="journey">
+                    <svg class="tab__off" width="24" height="24" aria-hidden="true"><use href="#i-journey" /></svg>
+                    <svg class="tab__on" width="24" height="24" aria-hidden="true"><use href="#i-journey-f" /></svg>
+                    Parcours
+                  </button>
+                  <button class="sos-btn" type="button" role="tab" id="tab-sos" aria-controls="view-sos" aria-selected="false" tabindex="-1" data-screen="sos" aria-label="SOS">SOS</button>
+                  <button class="tab" type="button" role="tab" id="tab-community" aria-controls="view-community" aria-selected="false" tabindex="-1" data-screen="community">
+                    <svg class="tab__off" width="24" height="24" aria-hidden="true"><use href="#i-community" /></svg>
+                    <svg class="tab__on" width="24" height="24" aria-hidden="true"><use href="#i-community-f" /></svg>
+                    Entraide
+                  </button>
+                  <button class="tab" type="button" role="tab" id="tab-progress" aria-controls="view-progress" aria-selected="false" tabindex="-1" data-screen="progress">
+                    <svg class="tab__off" width="24" height="24" aria-hidden="true"><use href="#i-progress" /></svg>
+                    <svg class="tab__on" width="24" height="24" aria-hidden="true"><use href="#i-progress-f" /></svg>
+                    Progrès
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bande étoilée : la chaîne qui se brise -->
+      <section class="starry chain-band" aria-labelledby="chain-title">
+        <div class="stars" data-stars="36" aria-hidden="true"></div>
+        <div class="container">
+          <span class="overline">Le déclic</span>
+          <h2 class="display" id="chain-title">Chaque jour sans pari casse un maillon.</h2>
+          <p class="body-lg chain-band__lead">
+            Les applis de paris sont conçues pour te retenir. BetOut est conçu pour t’aider à t’en
+            libérer, à ton rythme, sans te culpabiliser.
+          </p>
+        </div>
+        <div class="chain" data-chain aria-hidden="true">
+          <svg viewBox="0 0 374 210" preserveAspectRatio="xMidYMid meet">
+            <circle cx="187" cy="105" r="92" fill="var(--white)" opacity=".08" />
+            <circle cx="187" cy="105" r="50" fill="var(--primary-muted)" opacity=".5" />
+            <g class="layer-shake">
+              <g class="half-left">
+                <rect x="-887" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-831" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-775" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-719" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-663" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-607" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-551" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-495" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-439" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-383" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-327" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-271" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-215" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-159" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="-103" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="-47" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="9" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="65" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <path d="M171 88H138a17 17 0 0 0 0 34h30" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" />
+              </g>
+              <g class="half-right">
+                <rect x="1189" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="1133" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="1077" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="1021" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="965" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="909" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="853" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="797" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="741" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="685" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="629" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="573" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="517" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="461" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="405" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="349" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <rect x="293" y="88" width="72" height="34" rx="17" fill="none" stroke="var(--white)" stroke-width="10" />
+                <rect x="237" y="100" width="72" height="10" rx="5" fill="var(--on-primary-muted)" />
+                <path d="M203 88H236a17 17 0 0 1 0 34h-30" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" />
+              </g>
+            </g>
+            <path class="shard" d="M183 84l5-8 1 9z" fill="var(--white)" data-dx="0.3" data-dy="23.3" data-spin="-160" />
+            <path class="shard" d="M195 127l7 5-8 1z" fill="var(--white)" data-dx="-10" data-dy="-25.7" data-spin="140" />
+            <path class="shard" d="M178 128l-3 8 7-3z" fill="var(--white)" data-dx="8.7" data-dy="-27.3" data-spin="-120" />
+            <path class="shard" d="M193 95l7-4-2 7z" fill="var(--white)" data-dx="-10" data-dy="10.3" data-spin="180" />
+            <path class="shard" d="M180 116l-7 2 6 4z" fill="var(--white)" data-dx="9.7" data-dy="-13.7" data-spin="-200" />
+            <g class="sparks" stroke="var(--accent-subtle)" stroke-width="2" stroke-linecap="round" opacity=".75">
+              <path d="M187 70v-9" />
+              <path d="M207 76l6-6" />
+              <path d="M167 76l-6-6" />
+            </g>
+            <path class="star" d="M318 34l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="var(--accent-subtle)" />
+            <path class="star star--b" d="M52 168l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--white)" opacity=".8" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Comment ça marche -->
+      <section class="section" id="fonctionnement" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section__head">
+            <span class="overline">Comment ça marche</span>
+            <h2 class="title" id="how-title">Trois gestes simples, répétés chaque jour.</h2>
+          </div>
+          <div class="steps">
+            <article class="card step-card" data-reveal>
+              <span class="step-card__num">01</span>
+              <h3 class="heading">Tu t’engages</h3>
+              <p>Quelques questions pour comprendre ton rapport au jeu, puis tu t’engages d’un appui de 2 secondes. C’est ton jour 1.</p>
+            </article>
+            <article class="card step-card" data-reveal style="--delay: 120ms">
+              <span class="step-card__num">02</span>
+              <h3 class="heading">Tu tiens, un soir à la fois</h3>
+              <p>Chaque soir, tu valides ta journée. Le compteur grimpe, la série aussi, et tes paliers se débloquent.</p>
+            </article>
+            <article class="card step-card" data-reveal style="--delay: 240ms">
+              <span class="step-card__num">03</span>
+              <h3 class="heading">Tu vois ce que tu gagnes</h3>
+              <p>L’argent que tu ne mises plus s’accumule. Tu le destines à un vrai projet : un week-end, un vélo, une dette en moins.</p>
+            </article>
+          </div>
+
+          <div class="hold-wrap" data-reveal>
+            <button class="hold" type="button" data-hold aria-pressed="false" aria-describedby="hold-help">
+              <svg viewBox="0 0 212 212" aria-hidden="true">
+                <circle class="hold__track" cx="106" cy="106" r="101" fill="none" stroke-width="10" />
+                <circle class="hold__fill" cx="106" cy="106" r="101" fill="none" stroke-width="10" />
+              </svg>
+              <span class="hold__core">
+                <span class="hold__flood" aria-hidden="true"></span>
+                <span class="hold__text"><strong>Aujourd’hui, je ne joue pas</strong><span>Maintiens 2 secondes</span></span>
+              </span>
+            </button>
+            <div>
+              <h3 class="title">Essaie le geste de l’engagement.</h3>
+              <p id="hold-help">Garde le doigt appuyé (ou la touche Espace) pendant 2 secondes, comme dans l’app. Un geste volontaire, pas un clic distrait.</p>
+              <p class="hold-result" data-hold-result aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Programme : le fil du parcours qui se déroule -->
+      <section class="section" id="programme" aria-labelledby="program-title">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <span class="overline">Le programme</span>
+            <h2 class="title" id="program-title">Un vrai programme pour sortir de l’addiction.</h2>
+            <p>Pas un simple compteur : un parcours structuré, pensé pour changer durablement ton rapport au jeu.</p>
+          </div>
+          <div class="program" data-program>
+            <svg class="program__thread" aria-hidden="true" focusable="false">
+              <path class="program__track" />
+              <path class="program__line" />
+            </svg>
+            <ol class="program__list">
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">1</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Fondé sur des thérapies qui ont fait leurs preuves</h3>
+                <p>Le programme s’appuie sur les thérapies cognitives et comportementales et l’entretien motivationnel, les approches de référence pour sortir de l’addiction aux jeux d’argent.</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">2</span>
+              <div class="program__card">
+                <h3 class="heading-sm">90 jours, une étape par jour</h3>
+                <p>Un programme progressif de trois mois : quelques minutes par jour, au moment qui te convient. L’étape suivante s’ouvre le lendemain.</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">3</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Une leçon pour comprendre</h3>
+                <p>Comment les paris accrochent, l’illusion de contrôle, la chasse aux pertes, tes propres déclencheurs : tu mets des mots sur ce qui se passe.</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">4</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Un passage à l’action</h3>
+                <p>Chaque leçon se termine par une action concrète à faire dans la journée. Tu la valides d’un « Je le fais ».</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">5</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Un temps de réflexion</h3>
+                <p>Quelques mots pour toi, sur ce que tu as compris ou ressenti. Ils restent sur ton téléphone et nourrissent ton bilan.</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">6</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Des protections concrètes</h3>
+                <p>Interdiction volontaire de jeux, bloqueurs, plafonds bancaires : des fiches pas à pas pour fermer les portes une à une.</p>
+              </div>
+            </li>
+            <li class="program__item">
+              <span class="program__node" aria-hidden="true">7</span>
+              <div class="program__card">
+                <h3 class="heading-sm">Validé par un professionnel de santé</h3>
+                <p>Les contenus sont relus et validés par un médecin addictologue.</p>
+              </div>
+            </li>
+            </ol>
+            <div class="program__summit">
+              <svg class="program__mountain" viewBox="0 0 150 150" aria-hidden="true">
+                <circle cx="116" cy="34" r="16" fill="var(--accent-subtle)" />
+                <path d="M8 146L52 64l24 34 14-20 52 68z" fill="var(--primary-muted)" />
+                <path d="M24 146L78 40l66 106z" fill="var(--primary)" />
+                <path d="M78 40L66 63.5l7-4 5 6 6-6.5 8 4.5z" fill="var(--on-primary-muted)" />
+                <path d="M78 41V18" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round" />
+                <path class="program__flag" d="M79 18h18l-4.4 5.2L97 28.4H79z" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="138" cy="70" r="3" fill="var(--on-primary-muted)" />
+                <circle cx="18" cy="72" r="4" fill="var(--accent-subtle)" />
+              </svg>
+              <span class="badge badge--inverse"><span class="number-xs">90</span> jours, le sommet</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fonctionnalités -->
+      <section class="section section--muted" id="fonctionnalites" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section__head">
+            <span class="overline">Fonctionnalités</span>
+            <h2 class="title" id="features-title">Tout pour tenir, rien pour te piéger.</h2>
+            <p>Pas de roue, pas de coffre, pas de récompense au hasard. Chaque célébration est liée à ce que tu as vraiment accompli.</p>
+          </div>
+
+          <div class="features">
+            <article class="card card--accent feature feature--wide" data-reveal>
+              <span class="icon-disc icon-disc--on-color"><svg width="26" height="26" aria-hidden="true"><use href="#i-sparkle" /></svg></span>
+              <h3 class="heading">Un SOS quand l’envie monte</h3>
+              <p>Au centre de l’app, ouvert en moins d’une seconde : respiration guidée, tes raisons d’arrêter, ce que tu as déjà gardé, et un appel direct à Joueurs Info Service ou à un proche.</p>
+              <div class="feature__art">
+                <svg viewBox="0 0 40 40" style="width: 96px" aria-hidden="true"><use href="#i-headset" /></svg>
+              </div>
+            </article>
+
+            <article class="card card--elevated feature feature--wide" data-reveal style="--delay: 100ms">
+              <span class="icon-disc"><svg width="24" height="24" aria-hidden="true"><use href="#i-journey-f" /></svg></span>
+              <h3 class="heading">Un parcours de 90 jours</h3>
+              <p>Une courte étape par jour pour comprendre tes déclencheurs, te protéger des tentations et reprendre la main, sans te noyer sous la théorie.</p>
+              <div class="feature__art">
+                <svg viewBox="0 0 150 150" aria-hidden="true">
+                  <circle cx="116" cy="34" r="16" fill="var(--accent-subtle)" />
+                  <path d="M8 146L52 64l24 34 14-20 52 68z" fill="var(--primary-muted)" />
+                  <path d="M24 146L78 40l66 106z" fill="var(--primary)" />
+                  <path d="M78 40L66 63.5l7-4 5 6 6-6.5 8 4.5z" fill="var(--on-primary-muted)" />
+                  <path d="M42 146c10-6 26-8 24-20s-14-10-6-22 26-6 22-22c-2-8-6-12-4-22" stroke="var(--surface)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" fill="none" opacity=".55" />
+                  <path d="M42 146c10-6 26-8 24-20s-14-10-6-22 14-6 18-10" stroke="var(--surface)" stroke-width="3" stroke-linecap="round" fill="none" />
+                  <circle cx="78" cy="94" r="7" fill="var(--inverse)" stroke="var(--surface)" stroke-width="3" />
+                  <path d="M78 41V18" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M79 18h18l-4.4 5.2L97 28.4H79z" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="138" cy="70" r="3" fill="var(--on-primary-muted)" />
+                  <circle cx="18" cy="72" r="4" fill="var(--accent-subtle)" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="card card--primary feature" data-reveal>
+              <h3 class="heading">Ta tirelire et tes projets</h3>
+              <p>Chaque jour sans pari remplit ta tirelire. Choisis un projet, regarde-le se rapprocher.</p>
+              <div class="feature__art">
+                <svg viewBox="0 0 132 96" aria-hidden="true">
+                  <defs><clipPath id="slot-clip"><rect x="0" y="0" width="132" height="37" /></clipPath></defs>
+                  <ellipse cx="66" cy="88" rx="44" ry="5" fill="var(--inverse)" opacity=".18" />
+                  <rect x="44" y="72" width="9" height="14" rx="4" fill="var(--on-primary-muted)" />
+                  <rect x="78" y="72" width="9" height="14" rx="4" fill="var(--on-primary-muted)" />
+                  <ellipse cx="64" cy="56" rx="36" ry="27" fill="var(--white)" />
+                  <path d="M44 34l-4-12 14 7z" fill="var(--white)" />
+                  <ellipse cx="100" cy="58" rx="8" ry="10" fill="var(--on-primary-muted)" />
+                  <circle cx="98" cy="55" r="1.6" fill="var(--primary)" />
+                  <circle cx="98" cy="61" r="1.6" fill="var(--primary)" />
+                  <circle cx="84" cy="47" r="2.6" fill="var(--primary)" />
+                  <rect x="56" y="33" width="18" height="4" rx="2" fill="var(--on-primary-muted)" />
+                  <g clip-path="url(#slot-clip)">
+                    <g class="piggy-coin">
+                      <circle cx="88" cy="18" r="11" fill="var(--accent-muted)" />
+                      <rect x="83" y="16.5" width="10" height="3" rx="1.5" fill="var(--accent)" />
+                    </g>
+                  </g>
+                  <path d="M28 54c-6 0-8 6-4 8" stroke="var(--white)" stroke-width="3" stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="card card--elevated feature" data-reveal style="--delay: 100ms">
+              <span class="icon-disc"><svg width="24" height="24" aria-hidden="true"><use href="#i-progress-f" /></svg></span>
+              <h3 class="heading">Tes progrès, en clair</h3>
+              <p>Calendrier, envies vaincues, argent gardé, trophées : tu vois le chemin parcouru, même après un faux pas.</p>
+            </article>
+
+            <article class="card card--inverse feature" data-reveal style="--delay: 200ms">
+              <span class="icon-disc icon-disc--on-color"><svg width="26" height="26" aria-hidden="true"><use href="#i-flame" /></svg></span>
+              <span class="badge badge--on-color" style="align-self: flex-start">Bientôt</span>
+              <h3 class="heading">Une entraide anonyme</h3>
+              <p>Partage un palier ou une envie difficile avec d’autres qui comprennent. Un pseudo, jamais ton nom.</p>
+            </article>
+
+            <article class="card card--accent-soft feature feature--wide" data-reveal>
+              <span class="icon-disc icon-disc--accent"><svg width="24" height="24" aria-hidden="true"><use href="#i-restart" /></svg></span>
+              <h3 class="heading">Une rechute n’efface rien</h3>
+              <p>Tu la notes en quelques gestes, sans jugement. Ta série repart, ton total de jours sans pari est conservé, et l’app t’aide à comprendre ce qui s’est passé.</p>
+            </article>
+
+            <article class="card feature feature--wide" data-reveal style="--delay: 100ms">
+              <span class="icon-disc"><svg width="24" height="24" aria-hidden="true"><use href="#i-print" /></svg></span>
+              <h3 class="heading">Un bilan pour ton médecin</h3>
+              <ul class="feature__list">
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>PDF généré sur ton téléphone, rien n’est envoyé à nos serveurs</li>
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Tu choisis la période et ce que tu partages</li>
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Pour un addictologue, un médecin ou un psychologue</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulateur -->
+      <section class="section" id="simulateur" aria-labelledby="sim-title">
+        <div class="container">
+          <div class="section__head">
+            <span class="overline">Simulateur</span>
+            <h2 class="title" id="sim-title">Combien tu vas garder ?</h2>
+            <p>Indique ce que tu misais en moyenne. C’est le même calcul que dans l’app.</p>
+          </div>
+
+          <div class="simulator" data-sim>
+            <div class="card card--elevated sim-input">
+              <label for="sim-range">Je misais environ</label>
+              <div class="sim-amount" aria-hidden="true">
+                <span class="number-lg" data-sim-amount>50</span><span>€</span>
+              </div>
+              <input class="range" id="sim-range" type="range" min="5" max="500" step="5" value="50" />
+              <div class="sim-chips" role="group" aria-label="Fréquence">
+                <button class="chip" type="button" data-sim-chip="day" aria-pressed="false">par jour</button>
+                <button class="chip" type="button" data-sim-chip="week" aria-pressed="true">par semaine</button>
+                <button class="chip" type="button" data-sim-chip="month" aria-pressed="false">par mois</button>
+              </div>
+            </div>
+            <div class="sim-results" aria-live="polite">
+              <div class="card card--primary sim-result">
+                <p>Chaque mois</p>
+                <span class="number-md"><span data-sim-month>0</span> €</span>
+              </div>
+              <div class="card card--inverse sim-result">
+                <p>Sur les 90 jours du parcours</p>
+                <span class="number-md"><span data-sim-90>0</span> €</span>
+              </div>
+              <div class="card card--accent-soft sim-result sim-result--year">
+                <div>
+                  <p>En un an, de quoi t’offrir un vrai projet</p>
+                  <span class="number-md" style="color: var(--accent-strong)"><span data-sim-year>0</span> €</span>
+                </div>
+                <svg viewBox="0 0 118 128" aria-hidden="true">
+                  <circle cx="68" cy="40" r="32" fill="var(--accent)" />
+                  <path d="M18 96c0-8 7-13 14-13 4-7 11-10 18-8 7-7 19-5 22 3 9 0 14 7 12 14 7 2 10 7 9 12H22c-5 0-7-4-4-8z" fill="var(--primary-muted)" />
+                  <ellipse cx="62" cy="82" rx="30" ry="22" fill="var(--white)" />
+                  <path d="M46 64l-3-10 11 6z" fill="var(--white)" />
+                  <ellipse cx="92" cy="84" rx="6" ry="8" fill="var(--on-primary-muted)" />
+                  <circle cx="80" cy="74" r="2.2" fill="var(--primary)" />
+                  <rect x="55" y="62" width="15" height="3.4" rx="1.7" fill="var(--on-primary-muted)" />
+                  <path d="M100 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--primary)" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <p class="sim-foot">Estimation indicative : mise hebdomadaire × 52 ÷ 12 par mois, × 52 par an.</p>
+        </div>
+      </section>
+
+      <!-- Paliers -->
+      <section class="section" style="padding-top: 0" aria-labelledby="milestones-title">
+        <div class="container">
+          <div class="milestones" data-reveal>
+            <div>
+              <span class="overline">Paliers</span>
+              <h2 class="display-sm" id="milestones-title">Regarde-toi grandir.</h2>
+              <p>Neuf paliers, de la graine à l’arbre en fleurs. Chacun est fêté parce que tu l’as atteint, jamais tiré au sort. Touche un palier :</p>
+              <div class="milestone-chips" role="group" aria-label="Choisir un palier">
+                <button class="chip chip--on-color" type="button" data-stage="0" data-long="24 heures" aria-pressed="false">24 h</button>
+                <button class="chip chip--on-color" type="button" data-stage="1" data-long="3 jours" aria-pressed="false">3 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="2" data-long="7 jours" aria-pressed="false">7 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="3" data-long="14 jours" aria-pressed="false">14 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="4" data-long="30 jours" aria-pressed="true">30 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="5" data-long="60 jours" aria-pressed="false">60 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="6" data-long="90 jours" aria-pressed="false">90 j</button>
+                <button class="chip chip--on-color" type="button" data-stage="7" data-long="6 mois" aria-pressed="false">6 mois</button>
+                <button class="chip chip--on-color" type="button" data-stage="8" data-long="1 an" aria-pressed="false">1 an</button>
+              </div>
+            </div>
+            <div class="emblem">
+              <span class="emblem__rays" aria-hidden="true"></span>
+              <div class="emblem__disc" data-plant></div>
+              <span class="badge badge--inverse emblem__label" data-plant-label aria-live="polite">30 jours sans pari</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Confidentialité -->
+      <section class="section" id="confidentialite" style="padding-top: 0" aria-labelledby="privacy-title">
+        <div class="container">
+          <div class="starry privacy" data-reveal>
+            <div class="stars" data-stars="22" aria-hidden="true"></div>
+            <div>
+              <span class="overline">Confidentialité</span>
+              <h2 class="display-sm" id="privacy-title">Ton histoire reste sur ton téléphone.</h2>
+              <p>Ce que tu confies à BetOut est intime. L’app est construite pour que ça reste chez toi.</p>
+              <ul class="privacy__points">
+                <li>
+                  <span class="icon-disc icon-disc--on-color"><svg width="24" height="24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+                  <span>Sans compte, rien ne part sur nos serveurs<small>Réponses, rechutes, notes : tout reste sur ton téléphone.</small></span>
+                </li>
+                <li>
+                  <span class="icon-disc icon-disc--on-color"><svg width="24" height="24" aria-hidden="true"><use href="#i-key" /></svg></span>
+                  <span>Des données chiffrées sur le téléphone<small>La base de l’app est stockée chiffrée.</small></span>
+                </li>
+                <li>
+                  <span class="icon-disc icon-disc--on-color"><svg width="24" height="24" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                  <span>Zéro publicité, zéro revente<small>Aucun traceur publicitaire, aucune donnée vendue.</small></span>
+                </li>
+                <li>
+                  <span class="icon-disc icon-disc--on-color"><svg width="24" height="24" aria-hidden="true"><use href="#i-cloud" /></svg></span>
+                  <span>Bientôt : une sauvegarde chiffrée de bout en bout<small>Chiffrée avant de quitter ton téléphone, facultative.</small></span>
+                </li>
+              </ul>
+              <p style="margin: var(--space-3xl) 0 0">
+                <a class="btn btn--on-color btn--md" href="confidentialite.html">
+                  Lire la politique de confidentialité
+                  <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </p>
+            </div>
+            <div class="privacy__art" aria-hidden="true">
+              <svg viewBox="0 0 118 128">
+                <circle cx="70" cy="42" r="32" fill="var(--accent)" />
+                <path d="M14 92c0-8 7-13 14-13 4-7 11-10 18-8 7-7 19-5 22 3 9 0 14 7 12 14 7 2 10 7 9 12H18c-5 0-7-4-4-8z" fill="var(--primary-muted)" />
+                <g class="float">
+                  <rect x="38" y="24" width="46" height="80" rx="11" fill="var(--white)" />
+                  <rect x="44" y="34" width="34" height="56" rx="6" fill="var(--on-primary-muted)" />
+                  <rect x="48" y="40" width="26" height="5" rx="2.5" fill="var(--white)" opacity=".7" />
+                  <rect x="48" y="49" width="18" height="5" rx="2.5" fill="var(--white)" opacity=".7" />
+                  <path d="M55 66v-5a6 6 0 0 1 12 0v5" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                  <rect x="50" y="65" width="22" height="18" rx="5" fill="var(--accent)" />
+                  <circle cx="61" cy="73" r="2.4" fill="var(--white)" />
+                  <rect x="56" y="97" width="10" height="2.6" rx="1.3" fill="var(--on-primary-muted)" />
+                </g>
+                <circle cx="16" cy="30" r="4" fill="var(--on-primary-muted)" />
+                <circle cx="104" cy="100" r="3" fill="var(--on-primary-muted)" />
+                <path d="M100 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--white)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aide immédiate -->
+      <section class="section section--muted" id="aide" aria-labelledby="help-title">
+        <div class="container">
+          <div class="section__head">
+            <span class="overline">Besoin d’aide maintenant ?</span>
+            <h2 class="title" id="help-title">Parler à quelqu’un, tout de suite.</h2>
+            <p>Ces lignes sont gratuites ou non surtaxées, et tu peux rester anonyme.</p>
+          </div>
+          <div class="help">
+            <a class="card card--elevated help-card" href="tel:+33974751313">
+              <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-headset" /></svg>
+              <span>
+                <span class="heading-sm">Joueurs Info Service</span>
+                <span class="number-sm">09 74 75 13 13</span>
+                <p>Anonyme et non surtaxé</p>
+              </span>
+              <svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+            <a class="card card--elevated help-card" href="tel:3114">
+              <span class="icon-disc icon-disc--accent"><svg width="26" height="26" aria-hidden="true"><use href="#i-heart" /></svg></span>
+              <span>
+                <span class="heading-sm">Prévention du suicide</span>
+                <span class="number-sm">3114</span>
+                <p>24 h/24, 7 j/7, gratuit</p>
+              </span>
+              <svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+            </a>
+          </div>
+          <p class="disclaimer">
+            <svg width="22" height="22" aria-hidden="true"><use href="#i-info" /></svg>
+            <span>BetOut ne remplace pas un médecin, un addictologue ou un psychologue. En cas de danger immédiat, appelle le 15 ou le 112.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <span class="overline">Questions fréquentes</span>
+            <h2 class="title" id="faq-title">Ce que tu te demandes peut-être.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>BetOut est-il gratuit ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Les 7 premiers jours sont offerts, avec toutes les fonctionnalités, sans carte bancaire. Ensuite, BetOut fonctionne avec un abonnement mensuel ou annuel, résiliable à tout moment depuis ton store.</p>
+                <p>Même sans abonnement, le SOS et l’accès à tes données (export et suppression) restent toujours disponibles.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Faut-il créer un compte ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Non. Tu peux utiliser BetOut sans compte : tes données restent alors uniquement sur ton téléphone. Un compte facultatif, avec sauvegarde chiffrée de bout en bout, arrivera dans une prochaine version.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Qui peut voir ce que j’écris ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Sans compte, personne d’autre que toi : rien n’est envoyé à nos serveurs. Seuls des rapports techniques d’erreur, nettoyés de toute information personnelle, nous aident à corriger les bugs. Les détails sont dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Et si je rechute ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Ça arrive, et ce n’est pas un échec. Tu le notes sans jugement : ta série repart, mais ton total de jours sans pari est conservé. L’app t’aide à repérer ce qui a déclenché l’envie pour mieux la voir venir.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Sur quels téléphones ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>BetOut est disponible sur Android via Google Play. La version iPhone arrive bientôt sur l’App Store.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Comment supprimer mes données ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Directement dans l’app, depuis Réglages. Toutes les étapes sont expliquées sur la page <a href="suppression-donnees.html">Suppression des données</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>À qui s’adresse BetOut ?<svg width="24" height="24" aria-hidden="true"><use href="#i-chevron-down" /></svg></summary>
+              <div class="faq__answer">
+                <p>Aux personnes majeures qui veulent arrêter ou réduire les paris sportifs, ou qui s’inquiètent de leur rapport au jeu. Les jeux d’argent sont interdits aux mineurs, et BetOut aussi.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appel final -->
+      <section aria-labelledby="cta-title">
+        <div class="container">
+          <div class="starry cta" data-reveal>
+            <div class="stars" data-stars="30" aria-hidden="true"></div>
+            <h2 class="display" id="cta-title">Ton jour 1, c’est aujourd’hui.</h2>
+            <p class="body-lg">Télécharge BetOut et profite de 7 jours offerts, sans carte bancaire.</p>
+            <div class="hero__actions">
+              <a class="btn btn--accent store-btn" href="https://play.google.com/store/apps/details?id=fr.parisportif.app" rel="noopener">
+                <svg width="26" height="26" aria-hidden="true"><use href="#i-play" /></svg>
+                <span><small>Disponible sur</small>Google Play</span>
+              </a>
+              <a class="btn btn--outline-on-color store-btn" aria-disabled="true" role="link" title="Bientôt disponible">
+                <svg width="26" height="26" aria-hidden="true"><use href="#i-apple" /></svg>
+                <span><small>Bientôt sur</small>l’App Store</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <a class="brand" href="./" aria-label="BetOut, accueil">
+              <img class="brand__mark" src="assets/img/favicon.svg" alt="" width="40" height="40" />
+              <span class="brand__name">BetOut</span>
+            </a>
+            <p>L’app qui t’aide à arrêter les paris sportifs, un jour à la fois. Réservée aux 18 ans et plus.</p>
+          </div>
+          <div>
+            <h2>L’app</h2>
+            <ul>
+              <li><a href="./#fonctionnalites">Fonctionnalités</a></li>
+              <li><a href="./#simulateur">Simulateur</a></li>
+              <li><a href="./#aide">Aide immédiate</a></li>
+              <li><a href="mailto:contact@betout.com">contact@betout.com</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Informations légales</h2>
+            <ul>
+              <li><a href="mentions-legales.html">Mentions légales</a></li>
+              <li><a href="confidentialite.html">Confidentialité</a></li>
+              <li><a href="conditions.html">Conditions d’utilisation</a></li>
+              <li><a href="suppression-donnees.html">Suppression des données</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© <span data-year>2026</span> BetOut</span>
+          <span>Joueurs Info Service : 09 74 75 13 13</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
